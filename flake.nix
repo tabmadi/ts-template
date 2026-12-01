@@ -43,7 +43,6 @@
           tabkit.packages = [
             nodejs
             pkgs.biome
-            pkgs.typescript-language-server
           ];
 
           # A fix stops the commit, so the engineer reviews the change and stages it.
