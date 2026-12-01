@@ -1,9 +1,9 @@
 // Project settings for Zed, per ADR-0105. Zed loads the Nix dev shell through direnv, so every
 // formatter and language server below is the pinned version from flake.nix. TypeScript is the one
 // exception. The tsgo extension provides the typescript-ls server, and it runs the server of the
-// pinned TypeScript in node_modules. So the editor checks with the same version as `tsc`. Zed formats on save
-// only with a formatter of the repo, so its result matches `just format`. The repo has no
-// .editorconfig, so the indentation and whitespace rules for typing are here.
+// pinned TypeScript in node_modules. So the editor checks with the same version as `tsc`. Zed
+// formats on save only with a formatter of the repo, so its result matches `just format`. The repo
+// has no .editorconfig, so the indentation and whitespace rules for typing are here.
 {
   "tab_size": 2,
   "hard_tabs": false,
