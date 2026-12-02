@@ -67,6 +67,8 @@ Sources:
 
 ## Decision
 
+TypeScript is the language of the repo, so no other language is compared, and TypeScript has no runner-up, per [ADR-0002](0002-tool-adoption.md).
+
 Node.js runs TypeScript directly. It strips the types, so there is no build step and no `dist/`. The code uses only syntax that Node.js can strip, and `erasableSyntaxOnly` in `tsconfig.json` makes `tsc` enforce it. Vitest runs the tests on Node.js, with at most two workers. Bun only installs the dependencies.
 
 The dev shell takes Bun from tabkit and `nodejs_26` from `nixpkgs`. `packageManager` in `package.json` names the same Bun version.
