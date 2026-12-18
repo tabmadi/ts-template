@@ -48,6 +48,7 @@
           tabkit.packages = [
             nodejs
             pkgs.biome
+            pkgs.oxlint
           ];
 
           # A fix stops the commit, so the engineer reviews the change and stages it.
@@ -59,9 +60,10 @@
 
           tabkit.bun.tools = [ nodejs ];
 
-          checks.lint-ts = check "lint-ts" [ pkgs.biome ] ''
+          checks.lint-ts = check "lint-ts" [ pkgs.biome pkgs.oxlint ] ''
             biome ci ${biomeConfig} --error-on-warnings .
             bun run tsc --noEmit
+            oxlint --type-aware --threads=1 --config .config/oxlint.json --deny-warnings src
           '';
           checks.test = check "test" [ ] "node node_modules/vitest/vitest.mjs run";
         };

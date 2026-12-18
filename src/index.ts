@@ -22,10 +22,17 @@ const logger = createLogger(config.logLevel);
 const server = await startServer(config.port, logger);
 logger.info("listening", { port: server.port });
 
+// A failed stop still ends the process, with an error code.
+async function shutdown(): Promise<void> {
+	await server.stop();
+	logger.info("stopped");
+	process.exit(0);
+}
+
 for (const signal of ["SIGINT", "SIGTERM"] as const) {
-	process.on(signal, async () => {
-		await server.stop();
-		logger.info("stopped");
-		process.exit(0);
+	process.on(signal, () => {
+		shutdown().catch(() => {
+			process.exit(1);
+		});
 	});
 }

@@ -1,12 +1,11 @@
 import { createServer } from "node:http";
-import type { AddressInfo } from "node:net";
 import type { Logger } from "./log.ts";
 
 // The HTTP routes of the app: GET /health, and 404 to every other path.
 
 export interface Server {
 	port: number;
-	stop(): Promise<void>;
+	stop: () => Promise<void>;
 }
 
 export async function startServer(
@@ -32,13 +31,24 @@ export async function startServer(
 		server.once("error", reject);
 		server.listen(port, resolve);
 	});
+	const address = server.address();
+	if (address === null || typeof address === "string") {
+		throw new Error("the server has no TCP address");
+	}
 	return {
-		port: (server.address() as AddressInfo).port,
+		port: address.port,
 		// The server stops accepting connections, and the open requests finish.
-		stop: () =>
-			new Promise<void>((resolve, reject) => {
-				server.close((error) => (error ? reject(error) : resolve()));
+		stop: async () => {
+			await new Promise<void>((resolve, reject) => {
+				server.close((error) => {
+					if (error) {
+						reject(error);
+					} else {
+						resolve();
+					}
+				});
 				server.closeIdleConnections();
-			}),
+			});
+		},
 	};
 }

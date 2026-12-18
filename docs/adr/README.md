@@ -13,7 +13,7 @@ Each ADR has a one-sentence **Decides** line and ends with a flat **Rules** sect
 | [0103](0103-tasks.md) | `just` runs every task, and the recipe names `setup`, `format`, `lint`, `test`, `check`, and `ci` are a contract |
 | [0104](0104-formatters-and-linters.md) | One formatter for each tracked file type, each with a check, and every tool config in `.config/` |
 | [0105](0105-editor.md) | Zed is the supported editor, with committed project settings, and no check depends on an editor |
-| [0110](0110-typescript.md) | Node.js runs and tests the TypeScript code, Bun only installs, Biome lints and formats it, and bun2nix gives the checks the locked dependencies |
+| [0110](0110-typescript.md) | Node.js runs and tests the code, Bun only installs, Biome lints and formats it, Oxlint adds every type-aware rule, and bun2nix locks dependencies |
 | [0112](0112-release-and-versioning.md) | A repo that releases has one CalVer line derived from Conventional Commits, and SemVer is kept for anything published for an outside party to pin |
 | [0202](0202-secrets.md) | No plaintext secret enters a commit, a register holds the home of each credential, and every key of a person has an offline backup |
 | [0203](0203-policy-enforcement.md) | Each rule is enforced at the earliest layer that its party cannot bypass, one layer for each class, and review holds the rest |

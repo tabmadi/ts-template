@@ -33,10 +33,11 @@ ci-renovate: in-shell
 test *args: in-shell
     node node_modules/vitest/vitest.mjs run {{ args }}
 
-# Biome with warnings as errors, and the TypeScript compiler
+# Biome with warnings as errors, the TypeScript compiler, and every type-aware rule of Oxlint
 lint-ts: in-shell
     biome ci --config-path .config --error-on-warnings .
     bun run tsc --noEmit
+    oxlint --type-aware --threads=1 --config .config/oxlint.json --deny-warnings src
 
 # Prose, comments, and ADRs, per ADR-0001
 lint-prose: in-shell

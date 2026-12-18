@@ -1,0 +1,109 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.8/schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true,
+  },
+  "files": {
+    "ignoreUnknown": true,
+    "includes": [
+      "**/*.ts",
+      "**/*.tsx",
+      "**/*.js",
+      "**/*.jsx",
+      "!.config",
+    ],
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "tab",
+  },
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": "on",
+      },
+    },
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "all",
+      "style": {
+        "noNonNullAssertion": "error",
+        "useConst": "error",
+        "useImportType": "error",
+        "useNamingConvention": {
+          "level": "error",
+          "options": {
+            "conventions": [
+              {
+                "selector": {
+                  "kind": "objectLiteralProperty",
+                },
+                "match": "(?:GET|HEAD|POST|PUT|PATCH|DELETE|OPTIONS)|(.+)",
+                "formats": [
+                  "camelCase",
+                ],
+              },
+            ],
+          },
+        },
+        // A limit or a port is clearer in place than as a named constant used once.
+        "noMagicNumbers": "off",
+        // A short condition reads clearly in place.
+        "noTernary": "off",
+        // src/config.ts is the one module that reads the environment.
+        "noProcessEnv": "off",
+        // A constant stays next to the exports that use it.
+        "useExportsLast": "off",
+      },
+      "suspicious": {
+        "noExplicitAny": "error",
+        "noConsole": {
+          "level": "error",
+          "options": {
+            "allow": [
+              "error",
+              "warn",
+            ],
+          },
+        },
+      },
+      "correctness": {
+        // A Qwik-only rule. This is a Node.js server.
+        "useQwikValidLexicalScope": "off",
+        // The code runs on Node.js, per ADR-0110. The rule is for code that ships to a browser.
+        "noNodejsModules": "off",
+      },
+      "complexity": {
+        // TypeScript's noPropertyAccessFromIndexSignature asks for brackets on an index signature, per ADR-0110.
+        "useLiteralKeys": "off",
+      },
+    },
+  },
+  "javascript": {
+    "globals": [
+      "Bun",
+    ],
+    "formatter": {
+      "quoteStyle": "double",
+    },
+  },
+  "overrides": [
+    {
+      "includes": [
+        "*.config.ts",
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            // The config of Vitest exports by default.
+            "noDefaultExport": "off",
+          },
+        },
+      },
+    },
+  ],
+}

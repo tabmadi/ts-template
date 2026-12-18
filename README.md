@@ -70,7 +70,7 @@ Open the folder in Zed, and run `direnv allow` once. Zed suggests its Nix extens
 ```text
 .
 ├── .config/
-│   ├── biome.json    TypeScript lint and format rules
+│   ├── biome.jsonc   TypeScript lint and format rules
 │   ├── cog.toml      Commit types
 │   ├── dprint.json   JSON, TOML, and YAML format rules
 │   ├── gitleaks.toml Secret scan rules

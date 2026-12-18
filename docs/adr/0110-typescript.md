@@ -1,7 +1,7 @@
 # ADR-0110: TypeScript
 
 - **Status:** Accepted
-- **Decides:** Node.js runs and tests the TypeScript code, Bun only installs, Biome lints and formats it, and bun2nix gives the checks the locked dependencies.
+- **Decides:** Node.js runs and tests the code, Bun only installs, Biome lints and formats it, Oxlint adds every type-aware rule, and bun2nix locks dependencies.
 
 ## Context
 
@@ -47,7 +47,7 @@ Sources:
 | Option | 4 Stable | Verdict |
 | --- | --- | --- |
 | ESLint and Prettier | Yes, but two tools, two configs, and a graph of plugins | Rejected. One tool covers both jobs |
-| oxlint and oxfmt | oxlint 1.0 since June 2025. oxfmt is in beta | Rejected on driver 4 |
+| oxlint and oxfmt | oxlint 1.0 since June 2025. oxfmt is in beta | Rejected on driver 4 as the formatter. Oxlint runs the type-aware rules that Biome does not have |
 | **Biome** | **Yes** | **Chosen** |
 
 Sources:
@@ -73,7 +73,7 @@ Node.js runs TypeScript directly. It strips the types, so there is no build step
 
 The dev shell takes Bun from tabkit and `nodejs_26` from `nixpkgs`. `packageManager` in `package.json` names the same Bun version.
 
-Biome is both the linter and the formatter, for TypeScript and JavaScript only. It runs with warnings as errors. dprint keeps JSON, per [ADR-0104](0104-formatters-and-linters.md).
+Biome is both the linter and the formatter, for TypeScript and JavaScript only. It runs the preset `all` with warnings as errors. Oxlint with tsgolint runs every type-aware rule that it knows, from `.config/oxlint.json`. `prefer-readonly-parameter-types` is off, because it flags each parameter of a mutable library type. `return-await` is `always`, so it agrees with the `useAwait` rule of Biome. dprint keeps JSON, per [ADR-0104](0104-formatters-and-linters.md).
 
 | File type | Formatter |
 | --- | --- |
@@ -101,7 +101,9 @@ Sources:
 - Node.js runs the app and the tests. Bun only installs.
 - The code uses only TypeScript syntax that Node.js can strip. `(CI: lint-ts)`
 - Vitest runs with at most two workers.
-- A Biome rule is disabled by name with a reason in `.config/biome.json`. `(CI: lint-ts)`
+- Biome runs the preset `all`. A Biome rule is disabled by name with a reason in `.config/biome.jsonc`. `(CI: lint-ts)`
+- Oxlint runs every type-aware rule that the pinned tsgolint knows. A rule that is off has its reason in this ADR. `(CI: lint-ts)`
+- `tsconfig.json` sets `strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noPropertyAccessFromIndexSignature`, `noImplicitOverride`, `noFallthroughCasesInSwitch`, `noUnusedLocals`, `noUnusedParameters`, and `verbatimModuleSyntax`. `(CI: lint-ts)`
 - Every Biome call passes `--config-path .config`, and the config excludes `.config` from its files.
 - `bun.nix` matches `bun.lock` in every commit.
 - The Bun version of `flake.nix` and `packageManager` in `package.json` are the same. `(CI: ci)`

@@ -4,6 +4,7 @@ import process from "node:process";
 
 export const DEFAULT_PORT = 8080;
 const MAX_PORT = 65_535;
+const DIGITS = /^[0-9]+$/u;
 
 export const LOG_LEVELS = ["debug", "info", "warn", "error"] as const;
 export type LogLevel = (typeof LOG_LEVELS)[number];
@@ -28,9 +29,9 @@ function isLogLevel(value: string): value is LogLevel {
 // Reads the configuration from env. An unset or empty variable takes its default.
 export function load(env: Record<string, string | undefined>): Config {
 	let port = DEFAULT_PORT;
-	const portValue = env.PORT ?? "";
+	const portValue = env["PORT"] ?? "";
 	if (portValue !== "") {
-		port = /^[0-9]+$/.test(portValue) ? Number(portValue) : 0;
+		port = DIGITS.test(portValue) ? Number(portValue) : 0;
 		if (port < 1 || port > MAX_PORT) {
 			throw new ConfigError(
 				"PORT",
@@ -41,7 +42,7 @@ export function load(env: Record<string, string | undefined>): Config {
 	}
 
 	let logLevel: LogLevel = "info";
-	const levelValue = env.LOG_LEVEL ?? "";
+	const levelValue = env["LOG_LEVEL"] ?? "";
 	if (levelValue !== "") {
 		const level = levelValue.toLowerCase();
 		if (!isLogLevel(level)) {
