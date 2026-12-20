@@ -119,7 +119,7 @@ Then follow these steps:
 
 1. In the new folder, run `git init` and `git add -A`. A flake sees only the files that git tracks.
 2. Change `name` in `package.json` to your own.
-3. Run `nix develop`. It downloads the tools and installs the git hooks.
+3. Run `nix develop`. It installs the git hooks, and each tool downloads on its first use.
 4. Pin the template version of the copy with the command that `nix flake new` printed: `just template-pin <commit>`. ADR-0102 describes how a later template version reaches the project.
 5. Run `just setup`. It installs the locked dependencies.
 6. Replace the sample service in `src/` with your own code.
