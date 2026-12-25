@@ -11,7 +11,7 @@
     };
     # A new version is a new tag here.
     tabkit = {
-      url = "github:tabmadi/tabkit/v0.57.2";
+      url = "github:tabmadi/tabkit/v0.58.0";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.flake-parts.follows = "flake-parts";
       # Only the own checks of tabkit read this input, so it adds no second nixpkgs here.
@@ -65,7 +65,9 @@
             bun run tsc --noEmit
             oxlint --type-aware --threads=1 --config .config/oxlint.json --deny-warnings src
           '';
-          checks.test = check "test" [ ] "node node_modules/vitest/vitest.mjs run";
+          checks.test =
+            check "test" [ ]
+              "node node_modules/vitest/vitest.mjs run --config .config/vitest.config.ts";
         };
     };
 }

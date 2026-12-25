@@ -1,6 +1,7 @@
 # ADR-0110: TypeScript
 
 - **Status:** Accepted
+- **Related:** [ADR-0002](0002-tool-adoption.md), [ADR-0100](0100-toolchain.md), [ADR-0104](0104-formatters-and-linters.md)
 - **Decides:** Node.js runs and tests the code, Bun only installs, Biome lints and formats it, Oxlint adds every type-aware rule, and bun2nix locks dependencies.
 
 ## Context
@@ -77,7 +78,7 @@ Biome is both the linter and the formatter, for TypeScript and JavaScript only. 
 
 | File type | Formatter |
 | --- | --- |
-| TypeScript and JavaScript | Biome, with tabs |
+| TypeScript and JavaScript | Biome, with two spaces |
 
 Biome reads a config in `.config/` only with `--config-path .config`, and only when the config excludes `.config` from its own files. Without that exclusion, Biome reads the same file again as a nested root config and stops. Biome does not support this layout officially. If a release breaks it, the config moves back to the root.
 

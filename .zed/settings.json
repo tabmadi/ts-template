@@ -56,7 +56,6 @@
     },
     "JavaScript": {
       "language_servers": ["typescript-ls", "!typescript-language-server", "!vtsls", "..."],
-      "hard_tabs": true,
       "format_on_save": "on",
       "formatter": {
         "external": {
@@ -67,7 +66,6 @@
     },
     "TSX": {
       "language_servers": ["typescript-ls", "!typescript-language-server", "!vtsls", "..."],
-      "hard_tabs": true,
       "format_on_save": "on",
       "formatter": {
         "external": {
@@ -78,7 +76,6 @@
     },
     "TypeScript": {
       "language_servers": ["typescript-ls", "!typescript-language-server", "!vtsls", "..."],
-      "hard_tabs": true,
       "format_on_save": "on",
       "formatter": {
         "external": {

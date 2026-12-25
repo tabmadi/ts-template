@@ -35,7 +35,7 @@ ci-renovate: in-shell
 
 # Run the tests on Vitest, per ADR-0110
 test *args: in-shell
-    node node_modules/vitest/vitest.mjs run {{ args }}
+    node node_modules/vitest/vitest.mjs run --config .config/vitest.config.ts {{ args }}
 
 # Biome with warnings as errors, the TypeScript compiler, and every type-aware rule of Oxlint
 lint-ts: in-shell
@@ -81,7 +81,7 @@ format: in-shell
 # The fast gate: run it before you finish a change
 check: lint test
 
-# Run exactly what CI runs: every check of flake.nix, in the Nix sandbox
+# Run every check of flake.nix in the Nix sandbox, as CI does
 ci:
     nix flake check --print-build-logs --max-jobs auto
 
