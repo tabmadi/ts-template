@@ -1,7 +1,7 @@
 {
   "name": "ts-template",
-  "type": "module",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "just dev",
     "start": "just start",
