@@ -68,6 +68,8 @@ The tests cover the defaults, an override, each bad value, `/health`, and a 404.
 
 ## Consequences
 
+A lesson from a project enters the template as a rule with its own reason. It never names the project.
+
 The root `README.md` describes the template. A new project rewrites it, and the welcome text says so.
 
 A project that pins the template fetches it once into the Nix store, and the drift check reads it from there.
@@ -75,6 +77,7 @@ A project that pins the template fetches it once into the Nix store, and the dri
 ## Rules
 
 - Every file that a project must not inherit lives in `template/`.
+- A copied file holds no history of the template: no date of a check, no log, and no changelog. Git holds that history, and a project never copies git.
 - A file outside `template/` never links into it. `(CI: lint-scope)`
 - A project doc never names another repo or speaks as the template. `(CI: lint-scope)`
 - The template adds a dependency only when the template itself needs it.
