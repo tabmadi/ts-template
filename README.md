@@ -1,6 +1,6 @@
 # TypeScript Template
 
-A template for a TypeScript application on the Node.js runtime. Node.js runs TypeScript with no build step, Biome lints and formats, and the `tsconfig` is strict. It starts from [github-project-template](https://github.com/tabmadi/github-project-template), so it has the same hooks, CI gate, and documentation convention.
+A template for a TypeScript application on the Node.js runtime. Node.js runs TypeScript with no build step, Biome lints and formats, and the `tsconfig` is strict. It starts from [github-project-template](https://github.com/tabmadi/github-project-template), so it has the same hooks, quality gate, and documentation convention.
 
 ## Stack
 
